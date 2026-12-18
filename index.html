@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive overview of the Isoko customer segmentation and Rwanda maize farmer clustering assignments.">
+  <title>Unsupervised Learning | Project Dashboard</title>
+  <style>
+    :root{--ink:#172033;--muted:#667085;--line:#e6eaf0;--paper:#f5f7fb;--white:#fff;--blue:#3157d5;--blue-soft:#edf2ff;--teal:#087f8c;--teal-soft:#e8f7f7;--gold:#a15c07;--gold-soft:#fff5e5;--shadow:0 12px 35px rgba(25,42,75,.07)}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+    header{background:linear-gradient(120deg,#172554,#2446a8 65%,#087f8c);color:#fff;padding:42px 22px 55px}
+    .wrap{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;opacity:.8}
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}.lead{max-width:730px;color:#e2eaff;font-size:17px;margin:0}
+    nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;font-size:13px}nav a:hover{background:#ffffff20}
+    main{max-width:1120px;margin:-25px auto 60px;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.panel,.assignment{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px 20px}.stat strong{display:block;font-size:25px;line-height:1.2}.stat span{color:var(--muted);font-size:13px}
+    .section-title{margin:38px 0 15px;font-size:23px}.assignments{display:grid;grid-template-columns:1fr 1fr;gap:18px}.assignment{padding:23px}.tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.04em}.tag.blue{background:var(--blue-soft);color:var(--blue)}.tag.teal{background:var(--teal-soft);color:var(--teal)}
+    h2{font-size:21px;margin:12px 0 6px}.muted{color:var(--muted)}.assignment p{margin:8px 0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.fact{background:#f7f9fc;border-radius:10px;padding:11px}.fact b{display:block;font-size:18px}.fact small{color:var(--muted)}
+    .panel{padding:23px;margin-top:18px}.panel h2{margin-top:0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}.steps li{counter-increment:step;position:relative;padding:9px 8px 9px 43px;border-bottom:1px solid var(--line)}.steps li:before{content:counter(step);position:absolute;left:3px;top:9px;background:var(--blue-soft);color:var(--blue);font-weight:800;border-radius:50%;width:27px;height:27px;text-align:center;line-height:27px}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#f0f3f8;border:1px solid var(--line);padding:5px 10px;border-radius:8px;font-size:12px;color:#344054}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;cursor:pointer;font-weight:700}.tabs button[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}.tab-content{background:#f8faff;border:1px solid var(--line);padding:17px;border-radius:12px;min-height:115px}
+    .note{border-left:4px solid #e2a23b;background:var(--gold-soft);padding:13px 15px;border-radius:8px;color:#70420a;margin-top:15px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+    @media(max-width:760px){.stats,.assignments,.two-col{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}header{padding-top:32px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">B-Tech IT · Unsupervised Learning</div>
+    <h1>Clustering & Data Exploration</h1>
+    <p class="lead">A clear overview of two notebook assignments: customer segmentation for Isoko and grouping simulated maize farmers in Rwanda.</p>
+    <nav aria-label="Page navigation">
+      <a href="#overview">Overview</a><a href="#isoko">Question 1 · Isoko</a><a href="#farmers">Question 2 · Farmers</a><a href="#workflow">Methodology</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="overview" class="stats" aria-label="Assignment summary">
+    <div class="stat"><strong>2</strong><span>Notebook assignments</span></div>
+    <div class="stat"><strong>7 + 6</strong><span>Selected numeric features (Isoko + farmers)</span></div>
+    <div class="stat"><strong>K-Means</strong><span>Main clustering approach in both questions</span></div>
+  </section>
+
+  <h2 class="section-title">Assignment overview</h2>
+  <section class="assignments">
+    <article class="assignment" id="isoko">
+      <span class="tag blue">QUESTION 1</span>
+      <h2>Isoko Customer Segmentation</h2>
+      <p class="muted">Group customers according to their profiles and shopping behaviour to support targeted business decisions.</p>
+      <div class="facts">
+        <div class="fact"><b>305</b><small>Original records</small></div>
+        <div class="fact"><b>10</b><small>Original columns</small></div>
+        <div class="fact"><b>300</b><small>Rows after duplicate removal</small></div>
+        <div class="fact"><b>3</b><small>Selected K-Means clusters</small></div>
+      </div>
+      <p><b>Selected features:</b> Age, monthly income, visits per month, average basket value, Mobile Money payment percentage, distance and membership months.</p>
+      <p><b>Model evaluation:</b> The notebook reports its highest tested silhouette score at approximately <b>0.551 for k = 3</b>. Hierarchical clustering is also compared with K-Means using Adjusted Rand Index.</p>
+      <div class="pill-row"><span class="pill">K-Means</span><span class="pill">Ward hierarchical</span><span class="pill">PCA</span><span class="pill">Silhouette score</span></div>
+    </article>
+    <article class="assignment" id="farmers">
+      <span class="tag teal">QUESTION 2</span>
+      <h2>Rwanda Maize Farmer Groups</h2>
+      <p class="muted">Group simulated farmers using farm size, agricultural inputs and maize yield to suggest relevant support.</p>
+      <div class="facts">
+        <div class="fact"><b>6</b><small>Selected numeric features</small></div>
+        <div class="fact"><b>2</b><small>Selected K-Means clusters</small></div>
+        <div class="fact"><b>2–6</b><small>Clusters tested</small></div>
+        <div class="fact"><b>PCA</b><small>Dimensionality reduction</small></div>
+      </div>
+      <p><b>Selected features:</b> Farm size, rainfall, fertiliser per hectare, improved seed percentage, labour days per hectare and maize yield.</p>
+      <p><b>Model evaluation:</b> The notebook selects k = 2 because it has the highest silhouette score in the tested range, then compares the result with Ward hierarchical clustering using Adjusted Rand Index.</p>
+      <div class="pill-row"><span class="pill">K-Means</span><span class="pill">Ward hierarchical</span><span class="pill">PCA</span><span class="pill">Silhouette score</span></div>
+    </article>
+  </section>
+
+  <h2 class="section-title" id="workflow">Methodology used</h2>
+  <section class="panel two-col">
+    <div>
+      <h2>Common analysis workflow</h2>
+      <ol class="steps">
+        <li><b>Load data</b><br><span class="muted">Read the CSV dataset into a pandas DataFrame.</span></li>
+        <li><b>Explore data</b><br><span class="muted">Inspect dimensions, data types, summary statistics and missing values.</span></li>
+        <li><b>Clean and prepare</b><br><span class="muted">Handle missing values and select relevant numerical variables.</span></li>
+        <li><b>Scale features</b><br><span class="muted">Use StandardScaler so variables with large units do not dominate distance calculations.</span></li>
+        <li><b>Find clusters</b><br><span class="muted">Test candidate values of k with K-Means and silhouette scores.</span></li>
+        <li><b>Evaluate and interpret</b><br><span class="muted">Compare with hierarchical clustering, use PCA for visualisation and explain the groups.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Algorithms and tools</h2>
+      <p><b>K-Means:</b> assigns observations to a chosen number of groups by minimising within-cluster variation.</p>
+      <p><b>Hierarchical clustering:</b> builds a hierarchy of groups. Ward linkage merges groups while aiming to minimise the increase in within-cluster variation.</p>
+      <p><b>Silhouette score:</b> measures how close each observation is to its own cluster compared with other clusters. A higher score generally indicates better-separated groups.</p>
+      <p><b>PCA:</b> transforms the original variables into principal components that summarise variation and help visualise high-dimensional data.</p>
+      <div class="pill-row"><span class="pill">Python</span><span class="pill">pandas</span><span class="pill">NumPy</span><span class="pill">Matplotlib</span><span class="pill">Seaborn</span><span class="pill">scikit-learn</span><span class="pill">SciPy</span></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Cluster interpretation</h2>
+  <section class="panel">
+    <p class="muted">Select an assignment to view the interpretation and suggested actions recorded in the notebooks.</p>
+    <div class="tabs" role="tablist" aria-label="Choose assignment">
+      <button type="button" role="tab" id="tab-isoko" aria-selected="true" aria-controls="panel-isoko">Isoko customers</button>
+      <button type="button" role="tab" id="tab-farmers" aria-selected="false" aria-controls="panel-farmers">Maize farmers</button>
+    </div>
+    <div class="tab-content" id="panel-isoko" role="tabpanel" aria-labelledby="tab-isoko">
+      <h3>Three customer segments</h3>
+      <ul>
+        <li><b>Cluster 0:</b> Higher-income, higher-spending customers. Suggested action: premium bundles.</li>
+        <li><b>Cluster 1:</b> Younger, lower-spending customers with moderate visits. Suggested action: targeted value promotions.</li>
+        <li><b>Cluster 2:</b> Frequent, nearby, long-standing customers with smaller baskets. Suggested action: loyalty rewards and basket-building offers.</li>
+      </ul>
+      <p class="muted">Cluster numbers are labels, not rankings; they may change between runs.</p>
+    </div>
+    <div class="tab-content" id="panel-farmers" role="tabpanel" aria-labelledby="tab-farmers" hidden>
+      <h3>Two farmer groups</h3>
+      <ul>
+        <li><b>Group 1:</b> Lower-input and smaller-farm profiles. Suggested support: improved seed, appropriate fertiliser guidance and extension training.</li>
+        <li><b>Group 2:</b> Larger, higher-input farms with higher average yields. Suggested support: productivity monitoring, post-harvest handling and market access.</li>
+      </ul>
+      <p class="muted">These interpretations are based on the simulated dataset and should not be treated as a description of all Rwandan farmers.</p>
+    </div>
+  </section>
+
+  <div class="note"><b>Important data note:</b> The farmer notebook explicitly identifies its dataset as simulated. The Isoko notebook also describes its customer data as simulated. The findings are useful for demonstrating clustering methods, but should not be treated as verified descriptions of real customers or farmers.</div>
+  <div class="footer">Unsupervised Learning · Assignment overview page</div>
+</main>
+<script>
+  const tabButtons = document.querySelectorAll('[role="tab"]');
+  const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      tabButtons.forEach(tab => tab.setAttribute('aria-selected', String(tab === button)));
+      tabPanels.forEach(panel => panel.hidden = panel.id !== button.getAttribute('aria-controls'));
+    });
+  });
+</script>
+</body>
+</html>
